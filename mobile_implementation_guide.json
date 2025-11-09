@@ -1,0 +1,147 @@
+{
+  "model_info": {
+    "model_file": "hospitalisation_model.tflite",
+    "input_features": 16,
+    "output": "Probabilité d'hospitalisation (0.0 - 1.0)"
+  },
+  "features_to_collect": {
+    "user_input": [
+      {
+        "name": "DEPARTEMENT",
+        "type": "categorical",
+        "required": true,
+        "examples": [
+          "Pédiatrie",
+          "Traumatologie"
+        ]
+      },
+      {
+        "name": "CATEGORIE",
+        "type": "categorical",
+        "required": true,
+        "examples": [
+          "Urgence",
+          "Consultation"
+        ]
+      },
+      {
+        "name": "GENRE",
+        "type": "categorical",
+        "required": true,
+        "examples": [
+          "M",
+          "F"
+        ]
+      },
+      {
+        "name": "ASSURANCE",
+        "type": "categorical",
+        "required": true,
+        "examples": [
+          "CNSS",
+          "Privée",
+          "Aucune"
+        ]
+      },
+      {
+        "name": "CAUSE CONSULTATION",
+        "type": "categorical",
+        "required": true,
+        "examples": [
+          "Traumatisme",
+          "Maladie"
+        ]
+      },
+      {
+        "name": "MECANISME",
+        "type": "categorical",
+        "required": true,
+        "examples": [
+          "Accident",
+          "Chute"
+        ]
+      },
+      {
+        "name": "ORIGINE",
+        "type": "categorical",
+        "required": true,
+        "examples": [
+          "Domicile",
+          "Transfert"
+        ]
+      },
+      {
+        "name": "LIEU",
+        "type": "categorical",
+        "required": true,
+        "examples": [
+          "Maison",
+          "Travail"
+        ]
+      },
+      {
+        "name": "AGE (année)",
+        "type": "numeric",
+        "required": true,
+        "range": [
+          0,
+          100
+        ]
+      },
+      {
+        "name": "AGE (mois)",
+        "type": "numeric",
+        "required": true,
+        "range": [
+          0,
+          11
+        ]
+      }
+    ],
+    "auto_calculated": [
+      {
+        "name": "MOIS",
+        "source": "system_date",
+        "calculation": "month from current date"
+      },
+      {
+        "name": "JOUR_SEMAINE",
+        "source": "system_date",
+        "calculation": "day of week (0-6)"
+      },
+      {
+        "name": "HEURE",
+        "source": "system_time",
+        "calculation": "hour (0-23)"
+      },
+      {
+        "name": "EST_WEEKEND",
+        "source": "JOUR_SEMAINE",
+        "calculation": "1 if >= 5, else 0"
+      },
+      {
+        "name": "GROUPE_AGE",
+        "source": "AGE (année)",
+        "calculation": "category based on age"
+      },
+      {
+        "name": "RISQUE_AGE",
+        "source": "AGE (année)",
+        "calculation": "1 if age <= 1 or >= 18, else 0"
+      }
+    ]
+  },
+  "preprocessing_steps": [
+    "1. Encode categorical features using label_encoders.pkl",
+    "2. Calculate auto-calculated features",
+    "3. Order features: [categorical features] + [numerical features]",
+    "4. Scale features using scaler.pkl",
+    "5. Convert to float32 array for TFLite input"
+  ],
+  "prediction_interpretation": {
+    "threshold": 0.5,
+    "low_risk": "Probability < 0.3 → Faible risque d'hospitalisation",
+    "medium_risk": "0.3 <= Probability < 0.7 → Risque modéré",
+    "high_risk": "Probability >= 0.7 → Risque élevé d'hospitalisation"
+  }
+}

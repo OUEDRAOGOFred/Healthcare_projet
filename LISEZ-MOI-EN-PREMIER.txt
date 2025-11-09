@@ -1,0 +1,245 @@
+╔════════════════════════════════════════════════════════════════════════════╗
+║                                                                            ║
+║          🏥 KIT D'INTÉGRATION MOBILE - PRÉDICTION D'HOSPITALISATION        ║
+║                                                                            ║
+╚════════════════════════════════════════════════════════════════════════════╝
+
+
+👋 BONJOUR DÉVELOPPEUR !
+
+Ce dossier contient TOUT ce dont vous avez besoin pour intégrer le modèle
+de Machine Learning dans votre application mobile.
+
+
+═══════════════════════════════════════════════════════════════════════════
+📖 ÉTAPE 1 : LIRE LA DOCUMENTATION
+═══════════════════════════════════════════════════════════════════════════
+
+🚀 SI VOUS ÊTES PRESSÉ (5 minutes) :
+   → Ouvrez : DEMARRAGE_RAPIDE.md
+
+📚 SI VOUS VOULEZ TOUT COMPRENDRE (30 minutes) :
+   → Ouvrez : GUIDE_INTEGRATION_MOBILE.md
+
+📋 POUR UNE VUE D'ENSEMBLE (10 minutes) :
+   → Ouvrez : README_INTEGRATION.md
+
+❓ VOUS NE SAVEZ PAS PAR OÙ COMMENCER ?
+   → Ouvrez : INDEX.md
+
+
+═══════════════════════════════════════════════════════════════════════════
+📁 ÉTAPE 2 : COPIER LES FICHIERS DANS VOTRE PROJET
+═══════════════════════════════════════════════════════════════════════════
+
+Copiez ces 4 FICHIERS OBLIGATOIRES dans le dossier assets de votre app :
+
+
+┌─────────────────────────────────────────────────────────────────────────┐
+│  📱 POUR ANDROID (Kotlin/Java)                                          │
+├─────────────────────────────────────────────────────────────────────────┤
+│                                                                          │
+│  Créez le dossier si nécessaire :                                       │
+│  app/src/main/assets/                                                   │
+│                                                                          │
+│  Puis copiez ces fichiers dedans :                                      │
+│  ✅ hospitalisation_model.tflite                                        │
+│  ✅ label_encoders.json                                                 │
+│  ✅ scaler_params.json                                                  │
+│  ✅ feature_names.json                                                  │
+│                                                                          │
+│  Structure finale :                                                     │
+│  votre-projet/                                                          │
+│  └── app/                                                               │
+│      └── src/                                                           │
+│          └── main/                                                      │
+│              └── assets/                                                │
+│                  ├── hospitalisation_model.tflite                       │
+│                  ├── label_encoders.json                                │
+│                  ├── scaler_params.json                                 │
+│                  └── feature_names.json                                 │
+│                                                                          │
+└─────────────────────────────────────────────────────────────────────────┘
+
+
+┌─────────────────────────────────────────────────────────────────────────┐
+│  🍎 POUR iOS (Swift)                                                    │
+├─────────────────────────────────────────────────────────────────────────┤
+│                                                                          │
+│  1. Dans Xcode, faites un clic-droit sur votre projet                  │
+│  2. Choisissez "Add Files to [VotreProjet]..."                         │
+│  3. Sélectionnez les 4 fichiers :                                       │
+│     ✅ hospitalisation_model.tflite                                     │
+│     ✅ label_encoders.json                                              │
+│     ✅ scaler_params.json                                               │
+│     ✅ feature_names.json                                               │
+│  4. Cochez "Copy items if needed"                                       │
+│  5. Cochez "Add to targets" pour votre app                             │
+│                                                                          │
+│  Les fichiers seront automatiquement dans le bundle de votre app       │
+│                                                                          │
+└─────────────────────────────────────────────────────────────────────────┘
+
+
+┌─────────────────────────────────────────────────────────────────────────┐
+│  🦋 POUR FLUTTER                                                        │
+├─────────────────────────────────────────────────────────────────────────┤
+│                                                                          │
+│  1. Créez le dossier à la racine du projet :                           │
+│     assets/models/                                                      │
+│                                                                          │
+│  2. Copiez les 4 fichiers dedans :                                      │
+│     ✅ hospitalisation_model.tflite                                     │
+│     ✅ label_encoders.json                                              │
+│     ✅ scaler_params.json                                               │
+│     ✅ feature_names.json                                               │
+│                                                                          │
+│  3. Modifiez pubspec.yaml :                                             │
+│                                                                          │
+│     flutter:                                                            │
+│       assets:                                                           │
+│         - assets/models/hospitalisation_model.tflite                   │
+│         - assets/models/label_encoders.json                            │
+│         - assets/models/scaler_params.json                             │
+│         - assets/models/feature_names.json                             │
+│                                                                          │
+│  Structure finale :                                                     │
+│  votre-projet-flutter/                                                  │
+│  ├── assets/                                                            │
+│  │   └── models/                                                        │
+│  │       ├── hospitalisation_model.tflite                               │
+│  │       ├── label_encoders.json                                        │
+│  │       ├── scaler_params.json                                         │
+│  │       └── feature_names.json                                         │
+│  └── pubspec.yaml                                                       │
+│                                                                          │
+└─────────────────────────────────────────────────────────────────────────┘
+
+
+┌─────────────────────────────────────────────────────────────────────────┐
+│  ⚛️  POUR REACT NATIVE                                                  │
+├─────────────────────────────────────────────────────────────────────────┤
+│                                                                          │
+│  Créez le dossier à la racine :                                         │
+│  assets/models/                                                         │
+│                                                                          │
+│  Puis copiez les 4 fichiers dedans :                                    │
+│  ✅ hospitalisation_model.tflite                                        │
+│  ✅ label_encoders.json                                                 │
+│  ✅ scaler_params.json                                                  │
+│  ✅ feature_names.json                                                  │
+│                                                                          │
+│  Pour Android : copiez aussi dans android/app/src/main/assets/         │
+│  Pour iOS : ajoutez les fichiers dans Xcode (voir section iOS)         │
+│                                                                          │
+└─────────────────────────────────────────────────────────────────────────┘
+
+
+═══════════════════════════════════════════════════════════════════════════
+⚙️ ÉTAPE 3 : INSTALLER LES DÉPENDANCES
+═══════════════════════════════════════════════════════════════════════════
+
+📱 ANDROID (build.gradle) :
+   dependencies {
+       implementation 'org.tensorflow:tensorflow-lite:2.13.0'
+   }
+
+🍎 iOS (Podfile) :
+   pod 'TensorFlowLiteSwift'
+
+🦋 FLUTTER (pubspec.yaml) :
+   dependencies:
+     tflite_flutter: ^0.10.0
+
+⚛️  REACT NATIVE :
+   npm install react-native-tensorflow-lite
+
+
+═══════════════════════════════════════════════════════════════════════════
+💻 ÉTAPE 4 : IMPLÉMENTER LE CODE
+═══════════════════════════════════════════════════════════════════════════
+
+📖 Consultez ces fichiers pour le code complet :
+
+   ➡️ DEMARRAGE_RAPIDE.md
+      → Code minimal en 5 étapes (JavaScript/pseudo-code)
+
+   ➡️ GUIDE_INTEGRATION_MOBILE.md
+      → Exemples complets en Kotlin, Swift, Python
+
+   ➡️ exemple_integration_mobile.py
+      → Classe Python complète prête à adapter
+
+
+═══════════════════════════════════════════════════════════════════════════
+✅ CHECKLIST DE VALIDATION
+═══════════════════════════════════════════════════════════════════════════
+
+Avant de continuer, vérifiez :
+
+  ✅ Les 4 fichiers sont dans le dossier assets de votre projet
+  ✅ TensorFlow Lite est installé
+  ✅ Vous avez lu au moins DEMARRAGE_RAPIDE.md
+  ✅ Vous comprenez les 10 champs à collecter de l'utilisateur
+  ✅ Vous comprenez comment afficher le résultat (Faible/Modéré/Élevé)
+
+
+═══════════════════════════════════════════════════════════════════════════
+📊 RÉSUMÉ : CE QUE FAIT VOTRE APP
+═══════════════════════════════════════════════════════════════════════════
+
+1. L'utilisateur remplit un formulaire avec 10 informations patient
+   (Département, Genre, Âge, Assurance, etc.)
+
+2. Votre app calcule 6 informations supplémentaires automatiquement
+   (Date, Heure, Groupe d'âge, etc.)
+
+3. Votre app encode et normalise ces 16 valeurs
+
+4. Le modèle TensorFlow Lite fait une prédiction en < 10ms
+
+5. Vous affichez le résultat :
+   🟢 Risque FAIBLE (< 30%)
+   🟠 Risque MODÉRÉ (30-70%)
+   🔴 Risque ÉLEVÉ (> 70%)
+
+
+═══════════════════════════════════════════════════════════════════════════
+🎯 TEMPS ESTIMÉ
+═══════════════════════════════════════════════════════════════════════════
+
+   👨‍💻 Développeur expérimenté : 2-3 heures
+   👶 Développeur junior : 4-6 heures
+   🎓 Premier projet ML : 1 jour
+
+
+═══════════════════════════════════════════════════════════════════════════
+📞 BESOIN D'AIDE ?
+═══════════════════════════════════════════════════════════════════════════
+
+   📖 FAQ complète dans : GUIDE_INTEGRATION_MOBILE.md
+   💻 Code d'exemple : exemple_integration_mobile.py
+   📧 Email support : [À COMPLÉTER]
+   💬 Slack : [À COMPLÉTER]
+
+
+═══════════════════════════════════════════════════════════════════════════
+🚀 PRÊT À COMMENCER ?
+═══════════════════════════════════════════════════════════════════════════
+
+   1. Choisissez votre plateforme ci-dessus
+   2. Copiez les 4 fichiers dans le bon dossier assets
+   3. Ouvrez DEMARRAGE_RAPIDE.md
+   4. Suivez les 5 étapes
+   5. Testez !
+
+
+═══════════════════════════════════════════════════════════════════════════
+
+                            🏆 BON COURAGE ! 🚀
+
+═══════════════════════════════════════════════════════════════════════════
+
+
+P.S. : Les fichiers .pkl et .h5 sont pour Python/Backend uniquement.
+       Pour mobile, utilisez UNIQUEMENT les fichiers .tflite et .json !

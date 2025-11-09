@@ -1,0 +1,76 @@
+{
+  "DEPARTEMENT": {
+    "Chirurgie": 0,
+    "Odontologie": 1,
+    "Pédiatrie": 2,
+    "Traumatologie": 3
+  },
+  "CATEGORIE": {
+    "C1": 0,
+    "C2": 1,
+    "C3": 2,
+    "C4": 3,
+    "C5": 4,
+    "Non spécifié": 5
+  },
+  "GENRE": {
+    "F": 0,
+    "M": 1
+  },
+  "ASSURANCE": {
+    "A": 0,
+    "B": 1,
+    "C": 2,
+    "D": 3,
+    "Private": 4,
+    "Without": 5
+  },
+  "CAUSE CONSULTATION": {
+    "Accident": 0,
+    "Accident de la Route": 1,
+    "Agression Animal": 2,
+    "Agression Commune": 3,
+    "Agression Sexuelle": 4,
+    "Maladie": 5,
+    "Tentative Suicide": 6
+  },
+  "MECANISME": {
+    "Accident vasculaire cérébral": 0,
+    "Autre": 1,
+    "Blessure": 2,
+    "Brûlure": 3,
+    "Chute": 4,
+    "Couteau": 5,
+    "Empoisonnement": 6,
+    "Ingestion d'un corps étranger": 7,
+    "Ingestion de médicament": 8,
+    "Ingestion de produits caustiques": 9,
+    "Noyade": 10,
+    "Piqûre/Morsure insecte": 11,
+    "Torsion": 12,
+    "Violence (famille)": 13,
+    "Violence (hors famille)": 14
+  },
+  "ORIGINE": {
+    "Ambulance": 0,
+    "Autre": 1,
+    "Autre hôpital privé": 2,
+    "Autre hôpital public": 3,
+    "Ecole": 4,
+    "Police": 5,
+    "Spontanée": 6
+  },
+  "LIEU": {
+    "Autre": 0,
+    "Ecole": 1,
+    "Espace public": 2,
+    "Maison": 3
+  },
+  "GROUPE_AGE": {
+    "Ado": 0,
+    "Adulte": 1,
+    "Enfant": 2,
+    "Nourrisson": 3,
+    "Pré-ado": 4
+  }
+}

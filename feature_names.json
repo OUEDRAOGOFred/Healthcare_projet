@@ -1,0 +1,18 @@
+[
+  "DEPARTEMENT",
+  "CATEGORIE",
+  "GENRE",
+  "ASSURANCE",
+  "CAUSE CONSULTATION",
+  "MECANISME",
+  "ORIGINE",
+  "LIEU",
+  "GROUPE_AGE",
+  "AGE (année)",
+  "AGE (mois)",
+  "MOIS",
+  "JOUR_SEMAINE",
+  "HEURE",
+  "EST_WEEKEND",
+  "RISQUE_AGE"
+]

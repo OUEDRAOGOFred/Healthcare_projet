@@ -1,0 +1,41 @@
+{
+  "model_name": "Hospitalisation Prediction Model",
+  "model_type": "Neural Network (TensorFlow Lite)",
+  "version": "1.0.0",
+  "date_created": "2025-11-08 20:05:02",
+  "performance_metrics": {
+    "accuracy": 0.7077283372365339,
+    "precision": 0.09701492537313433,
+    "recall": 0.7738095238095238,
+    "f1_score": 0.1724137931034483,
+    "auc_roc": 0.7928568848851636
+  },
+  "features": [
+    "DEPARTEMENT",
+    "CATEGORIE",
+    "GENRE",
+    "ASSURANCE",
+    "CAUSE CONSULTATION",
+    "MECANISME",
+    "ORIGINE",
+    "LIEU",
+    "GROUPE_AGE",
+    "AGE (année)",
+    "AGE (mois)",
+    "MOIS",
+    "JOUR_SEMAINE",
+    "HEURE",
+    "EST_WEEKEND",
+    "RISQUE_AGE"
+  ],
+  "target_classes": {
+    "0": "Non hospitalisé",
+    "1": "Hospitalisé"
+  },
+  "preprocessing": {
+    "scaler": "StandardScaler",
+    "encoding": "LabelEncoder for categorical features"
+  },
+  "model_file": "hospitalisation_model.tflite",
+  "model_size_kb": 10.86328125
+}
